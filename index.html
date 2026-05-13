@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#050507" />
+<title>Opturna Studio — Desarrollo Web, Apps y Software a Medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050507;--bg2:#08080c;--surface:#0d0d12;--surface2:#111118;--surface3:#18181f;
+  --border:#1c1c26;--border2:#252530;--text:#eeeef2;--text2:#7a7a96;--text3:#3d3d52;
+  --accent:#e8432d;--accent-h:#f55340;--success:#22c55e;--error:#ef4444;
+  --font-d:'Epilogue',sans-serif;--font-b:'Inter',sans-serif;--font-m:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:#050507;color:#eeeef2;font-family:var(--font-b);overflow-x:hidden}
+::selection{background:rgba(232,67,45,.25);color:var(--text)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.container{max-width:1160px;margin:0 auto;padding:0 2rem}
+.bg-grid{background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px}
+.grad-accent{background:linear-gradient(135deg,#ff6b52 0%,#e8432d 60%,#c4301c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-dim{background:linear-gradient(135deg,#eeeef2 0%,#6a6a88 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.visible{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:1px solid transparent;transition:all .3s}
+nav.scrolled{background:rgba(5,5,7,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-color:var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;cursor:pointer}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(232,67,45,.35)}
+.logo-text{font-family:var(--font-d);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--text)}
+.logo-text em{color:var(--text2);font-style:normal;font-weight:400}
+.nav-links{display:flex;align-items:center;gap:.15rem}
+.nav-link{padding:.45rem .9rem;font-size:13px;color:var(--text2);font-family:var(--font-b);border-radius:7px;cursor:pointer;border:none;background:none;transition:color .2s,background .2s;letter-spacing:-.01em}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.btn-nav{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1.1rem;background:transparent;border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:500;border-radius:8px;cursor:pointer;font-family:var(--font-b);transition:all .2s}
+.btn-nav:hover{border-color:var(--accent);color:var(--accent)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:7rem 2rem 5rem}
+#particle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6}
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none}
+.hero-glow-1{width:700px;height:500px;background:radial-gradient(ellipse,rgba(232,67,45,.07) 0%,transparent 70%);top:10%;left:50%;transform:translateX(-50%)}
+.hero-glow-2{width:350px;height:350px;background:radial-gradient(ellipse,rgba(232,67,45,.04) 0%,transparent 70%);bottom:15%;right:8%}
+.hero-content{position:relative;z-index:2;max-width:950px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.38rem 1rem;border-radius:99px;border:1px solid var(--border2);background:var(--surface2);font-family:var(--font-m);font-size:11px;color:var(--text2);margin-bottom:2.2rem;animation:fadeUp .5s ease .1s both}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--success);animation:pulse 2s ease infinite}
+.hero-h1{font-family:var(--font-d);font-weight:800;font-size:clamp(44px,7.5vw,88px);line-height:.93;letter-spacing:-.03em;margin-bottom:1.5rem;animation:fadeUp .7s ease .2s both}
+.hero-sub{font-size:17px;color:var(--text2);line-height:1.75;max-width:560px;margin:0 auto 2.8rem;font-weight:400;letter-spacing:-.01em;animation:fadeUp .6s ease .4s both}
+.btn-hero{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 2rem;background:var(--accent);color:#fff;font-size:15px;font-weight:500;border-radius:12px;border:none;cursor:pointer;font-family:var(--font-b);transition:all .2s;box-shadow:0 0 40px rgba(232,67,45,.25),0 4px 16px rgba(232,67,45,.2);animation:fadeUp .5s ease .5s both;letter-spacing:-.01em}
+.btn-hero:hover{background:var(--accent-h);transform:translateY(-2px);box-shadow:0 0 50px rgba(232,67,45,.35),0 8px 24px rgba(232,67,45,.25)}
+.hero-stats{margin-top:4.5rem;display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--border);border-radius:14px;overflow:hidden;animation:fadeUp .6s ease .8s both}
+.stat{background:var(--surface);padding:1.4rem 1rem;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-val{font-family:var(--font-d);font-weight:700;font-size:27px;color:var(--text);margin-bottom:.3rem}
+.stat-lbl{font-size:11.5px;color:var(--text2);letter-spacing:-.01em}
+.scroll-ind{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeUp .5s ease 1.2s both}
+.scroll-ind span{font-family:var(--font-m);font-size:9px;color:var(--text3);letter-spacing:.15em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--border2),transparent)}
+
+/* SECTION COMMONS */
+section{padding:7rem 0}
+.sec-border{border-top:1px solid var(--border)}
+.sec-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .85rem;border-radius:99px;border:1px solid var(--border2);background:var(--surface2);font-family:var(--font-m);font-size:10.5px;color:var(--text3);margin-bottom:1.2rem;letter-spacing:.04em}
+.sec-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.section-h2{font-family:var(--font-d);font-weight:800;font-size:clamp(32px,5vw,54px);letter-spacing:-.03em;margin-bottom:1rem;color:var(--text);line-height:1}
+.section-sub{font-size:15.5px;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.75}
+.section-hdr{text-align:center;margin-bottom:4rem}
+
+/* SERVICES */
+#services{background:var(--bg2)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.85rem}
+.svc-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem;display:flex;flex-direction:column;position:relative;transition:border-color .25s,transform .25s,box-shadow .25s}
+.svc-card:hover{border-color:rgba(232,67,45,.25);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.3),0 0 24px rgba(232,67,45,.07)}
+.svc-card.featured{border-color:rgba(232,67,45,.3);box-shadow:0 0 20px rgba(232,67,45,.07)}
+.svc-icon{width:42px;height:42px;border-radius:10px;background:rgba(232,67,45,.1);border:1px solid rgba(232,67,45,.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;color:var(--accent);font-size:18px}
+.svc-badge{position:absolute;top:1rem;right:1rem;padding:.2rem .65rem;border-radius:99px;font-size:10px;font-weight:500;background:rgba(232,67,45,.12);color:var(--accent);border:1px solid rgba(232,67,45,.2);font-family:var(--font-m)}
+.svc-name{font-family:var(--font-d);font-weight:700;font-size:16px;color:var(--text);margin-bottom:.3rem;letter-spacing:-.02em}
+.svc-price{font-family:var(--font-d);font-weight:600;font-size:13.5px;color:var(--accent);margin-bottom:.8rem}
+.svc-desc{font-size:12px;color:var(--text2);line-height:1.65;margin-bottom:1.1rem}
+.svc-feats{list-style:none;margin-bottom:1.4rem;flex:1;display:flex;flex-direction:column;gap:.55rem}
+.svc-feat{display:flex;align-items:center;gap:.6rem;font-size:11.5px;color:var(--text2)}
+.svc-check{color:var(--accent);flex-shrink:0;font-size:11px}
+.btn-svc{width:100%;padding:.65rem;border-radius:10px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-b);transition:all .2s;letter-spacing:-.01em}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--surface3);border-color:var(--border2)}
+.btn-red{background:var(--accent);color:#fff;border:none;box-shadow:0 0 14px rgba(232,67,45,.2)}
+.btn-red:hover{background:var(--accent-h);box-shadow:0 0 20px rgba(232,67,45,.3)}
+
+/* PROCESS */
+.proc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;position:relative}
+.proc-grid::before{content:'';position:absolute;top:28px;left:12%;right:12%;height:1px;background:linear-gradient(to right,transparent,var(--border2),transparent)}
+.proc-step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.proc-wrap{position:relative;margin-bottom:1.2rem}
+.proc-icon{width:56px;height:56px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--accent);transition:border-color .2s,box-shadow .2s}
+.proc-step:hover .proc-icon{border-color:rgba(232,67,45,.3);box-shadow:0 0 16px rgba(232,67,45,.1)}
+.proc-num{position:absolute;top:-5px;right:-5px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:8px;color:var(--text3)}
+.proc-title{font-family:var(--font-d);font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:.45rem;letter-spacing:-.01em}
+.proc-desc{font-size:11px;color:var(--text2);line-height:1.65}
+
+/* PAYMENTS */
+#payments{background:var(--bg2)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.pay-visual{display:flex;flex-direction:column;gap:.7rem}
+.pay-step{display:flex;align-items:center;gap:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem;transition:border-color .2s}
+.pay-step:hover{border-color:rgba(232,67,45,.2)}
+.pay-num{width:36px;height:36px;border-radius:9px;flex-shrink:0;background:rgba(232,67,45,.1);border:1px solid rgba(232,67,45,.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:15px;color:var(--accent)}
+.pay-lbl{font-size:13px;font-weight:600;color:var(--text);letter-spacing:-.01em;margin-bottom:.2rem}
+.pay-desc{font-size:11.5px;color:var(--text2);line-height:1.5}
+.pay-conn{width:1px;height:20px;background:var(--border);margin:0 auto}
+.pay-text h3{font-family:var(--font-d);font-weight:800;font-size:clamp(26px,4vw,42px);letter-spacing:-.03em;margin-bottom:1rem;line-height:1.05}
+.pay-text p{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:1.5rem}
+.pay-hl{display:flex;align-items:flex-start;gap:.8rem;background:var(--surface);border:1px solid rgba(232,67,45,.2);border-radius:12px;padding:1.2rem 1.4rem}
+.pay-hl-icon{color:var(--accent);font-size:18px;flex-shrink:0;margin-top:2px}
+.pay-hl-text{font-size:13px;color:var(--text2);line-height:1.6}
+.pay-hl-text strong{color:var(--text)}
+
+/* MAINTENANCE */
+.maint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:900px;margin:0 auto}
+.maint-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.8rem;position:relative;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s}
+.maint-card:hover{border-color:rgba(232,67,45,.2);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.maint-card.featured{border-color:rgba(232,67,45,.3);box-shadow:0 0 24px rgba(232,67,45,.08)}
+.maint-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);padding:.2rem .9rem;background:var(--accent);color:#fff;font-size:10px;font-weight:600;font-family:var(--font-m);border-radius:0 0 8px 8px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.maint-plan{font-family:var(--font-m);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.maint-price{font-family:var(--font-d);font-weight:800;font-size:34px;color:var(--text);letter-spacing:-.03em;margin-bottom:.2rem}
+.maint-period{font-size:12px;color:var(--text2);margin-bottom:1.2rem}
+.maint-feats{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.6rem;flex:1}
+.maint-feat{display:flex;align-items:center;gap:.6rem;font-size:12.5px;color:var(--text2)}
+.maint-check{color:var(--accent);flex-shrink:0;font-size:11px}
+.btn-maint{width:100%;padding:.7rem;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-b);transition:all .2s;letter-spacing:-.01em}
+.maint-note{text-align:center;margin-top:2rem;font-size:12.5px;color:var(--text3);font-style:italic}
+
+/* PORTFOLIO */
+#portfolio{background:var(--bg2)}
+.port-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
+.port-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .25s,border-color .25s}
+.port-card:hover{transform:translateY(-3px);border-color:rgba(232,67,45,.15)}
+.port-thumb{height:168px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.port-icon{width:44px;height:44px;border-radius:10px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.port-soon{position:absolute;bottom:.7rem;right:.7rem;padding:.18rem .55rem;border-radius:5px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.05);font-family:var(--font-m);font-size:9.5px;color:rgba(255,255,255,.35)}
+.port-body{padding:1.1rem}
+.port-cat{font-family:var(--font-m);font-size:10px;color:var(--text3);margin-bottom:.45rem;letter-spacing:.04em}
+.port-title{font-family:var(--font-d);font-weight:700;font-size:14.5px;color:var(--text);margin-bottom:.4rem;letter-spacing:-.02em}
+.port-desc{font-size:11.5px;color:var(--text2);line-height:1.6;margin-bottom:.9rem}
+.port-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.ptag{padding:.18rem .55rem;border-radius:5px;background:var(--surface3);border:1px solid var(--border);font-family:var(--font-m);font-size:10px;color:var(--text3)}
+
+/* FAQ */
+.faq-list{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:.45rem}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:rgba(232,67,45,.22)}
+.faq-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.05rem 1.2rem;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--font-b)}
+.faq-q{font-size:13.5px;font-weight:500;color:var(--text);padding-right:1rem;letter-spacing:-.01em}
+.faq-icon{width:22px;height:22px;border-radius:6px;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:13px;color:var(--text2)}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:rgba(232,67,45,.3);background:rgba(232,67,45,.08);color:var(--accent)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;padding:0 1.2rem}
+.faq-item.open .faq-ans{max-height:200px;padding:.75rem 1.2rem 1.1rem;border-top:1px solid rgba(255,255,255,.04)}
+.faq-a{font-size:12.5px;color:var(--text2);line-height:1.75}
+
+/* CONTACT */
+#contact{background:var(--bg2);position:relative;overflow:hidden}
+.contact-glow{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:350px;border-radius:50%;background:radial-gradient(ellipse,rgba(232,67,45,.06) 0%,transparent 70%);pointer-events:none}
+.contact-h2{font-family:var(--font-d);font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;margin-bottom:1rem}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2.4rem;max-width:680px;margin:0 auto;position:relative;z-index:1}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.form-group{margin-bottom:1.1rem}
+.form-label{display:block;font-size:10.5px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.55rem}
+.form-ctrl{width:100%;background:var(--surface3);border:1px solid var(--border);color:var(--text);font-size:13.5px;border-radius:10px;padding:.75rem .95rem;font-family:var(--font-b);transition:border-color .2s,box-shadow .2s;outline:none;appearance:none;-webkit-appearance:none}
+.form-ctrl::placeholder{color:var(--text3)}
+.form-ctrl:focus{border-color:rgba(232,67,45,.45);box-shadow:0 0 0 3px rgba(232,67,45,.08)}
+/* Mobile select color fix */
+select.form-ctrl { color: var(--text) !important; background-color: var(--surface3) !important; }
+select.form-ctrl option { background: #18181f; color: #eeeef2; }
+input.form-ctrl, textarea.form-ctrl { color: var(--text) !important; -webkit-text-fill-color: var(--text); }
+/* Prevent iOS auto-zoom on input focus */
+@media (max-width: 768px) {
+  .form-ctrl { font-size: 16px !important; }
+}
+
+.btn-submit{width:100%;padding:1rem;background:var(--accent);color:#fff;font-size:14.5px;font-weight:500;border-radius:12px;border:none;cursor:pointer;font-family:var(--font-b);transition:all .2s;letter-spacing:-.01em;box-shadow:0 0 28px rgba(232,67,45,.2);margin-top:.4rem}
+.btn-submit:hover{background:var(--accent-h);box-shadow:0 0 36px rgba(232,67,45,.3)}
+.form-note{text-align:center;font-size:11px;color:var(--text3);margin-top:.75rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);background:var(--bg);padding:4rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.foot-desc{font-size:12.5px;color:var(--text2);line-height:1.75;max-width:270px;margin-top:.9rem}
+.foot-col-title{font-size:10px;font-weight:600;color:var(--text);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.9rem}
+.foot-links{display:flex;flex-direction:column;gap:.45rem}
+.foot-link{font-size:12.5px;color:var(--text2);text-decoration:none;transition:color .2s;cursor:pointer}
+.foot-link:hover{color:var(--text)}
+.foot-bottom{padding-top:1.8rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.foot-copy{font-size:11px;color:var(--text3)}
+.foot-live{display:flex;align-items:center;gap:.45rem;font-size:11px;color:var(--text3)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:18px;width:100%;max-width:468px;max-height:90vh;overflow-y:auto;transform:scale(.96) translateY(14px);transition:transform .3s ease}
+.modal-bg.open .modal-box{transform:none}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.5rem;border-bottom:1px solid var(--border)}
+.modal-title{font-family:var(--font-d);font-weight:700;font-size:16px;color:var(--text);letter-spacing:-.02em}
+.modal-sub{font-size:11.5px;color:var(--text2);margin-top:2px}
+.modal-close{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:13px;transition:all .2s}
+.modal-close:hover{color:var(--text);border-color:var(--border2)}
+.modal-body{padding:1.4rem}
+.m-group{margin-bottom:.95rem}
+.success-state{text-align:center;padding:2.5rem 1.5rem}
+.success-icon{width:60px;height:60px;border-radius:50%;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:24px;color:var(--success)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links,.btn-nav{display:none}
+  .proc-grid{grid-template-columns:repeat(2,1fr)}
+  .proc-grid::before{display:none}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .pay-grid{grid-template-columns:1fr;gap:2.5rem}
+  .maint-grid{grid-template-columns:1fr;max-width:420px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .svc-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:1fr}
+  .port-hdr{flex-direction:column}
+  .proc-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:.7rem;text-align:center}
+  .maint-grid{max-width:100%}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init({ publicKey: "MYP8N0duAv7jSyo2b" });
+  })();
+</script>
+</head>
+<body class="bg-grid">
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo" onclick="scrollToTop()">
+        <div class="logo-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1L13 4V10L7 13L1 10V4L7 1Z" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M7 4L10 5.5V8.5L7 10L4 8.5V5.5L7 4Z" fill="white"/>
+          </svg>
+        </div>
+        <span class="logo-text">Opturna<em> Studio</em></span>
+      </div>
+      <div class="nav-links">
+        <button class="nav-link" onclick="goTo('#services')">Servicios</button>
+        <button class="nav-link" onclick="goTo('#process')">Proceso</button>
+        <button class="nav-link" onclick="goTo('#maintenance')">Mantenimiento</button>
+        <button class="nav-link" onclick="goTo('#portfolio')">Portfolio</button>
+        <button class="nav-link" onclick="goTo('#faq')">FAQ</button>
+      </div>
+      <button class="btn-nav" onclick="goTo('#contact')">
+        Hablar con nosotros
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="dot"></div>Disponible para nuevos proyectos</div>
+    <h1 class="hero-h1">
+      Construimos<br>
+      <span class="grad-accent">productos digitales</span><br>
+      <span class="grad-dim">que impulsan negocios</span>
+    </h1>
+    <p class="hero-sub">Diseñamos y desarrollamos webs, apps y plataformas escalables para marcas, startups y empresas que quieren crecer.</p>
+    <button class="btn-hero" onclick="goTo('#services')">
+      Ver servicios
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hero-stats" style="max-width:480px;margin:4.5rem auto 0">
+      <div class="stat"><div class="stat-val">100%</div><div class="stat-lbl">Clientes satisfechos</div></div>
+      <div class="stat" style="border-right:none"><div class="stat-val">24h</div><div class="stat-lbl">Respuesta garantizada</div></div>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec-border">
+  <div class="container">
+    <div class="section-hdr fade-up">
+      <div class="sec-tag"><div class="sec-tag-dot"></div>servicios</div>
+      <h2 class="section-h2">Lo que construimos</h2>
+      <p class="section-sub">Desde tu primera landing hasta una plataforma SaaS completa. Elige el servicio que mejor se adapta a tu negocio.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card fade-up">
+        <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 17H14M10 15V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="svc-name">Web Launch</div>
+        <div class="svc-price">Desde 697€</div>
+        <p class="svc-desc">La base perfecta para lanzar tu presencia digital con un sitio que convierte.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-check">✦</span>Landing page premium</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Diseño responsive</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>SEO básico</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Optimización de velocidad</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Formulario de contacto</li>
+        </ul>
+        <button class="btn-svc btn-ghost" onclick="openModal('Web Launch')">Elegir servicio</button>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="15" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <div class="svc-name">Business Web</div>
+        <div class="svc-price">Desde 1.497€</div>
+        <p class="svc-desc">Tu web corporativa completa para comunicar el valor de tu negocio.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-check">✦</span>Web corporativa completa</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Múltiples páginas</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Blog integrado</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>SEO avanzado</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Integraciones externas</li>
+        </ul>
+        <button class="btn-svc btn-ghost" onclick="openModal('Business Web')">Elegir servicio</button>
+      </div>
+      <div class="svc-card featured fade-up">
+        <div class="svc-badge">Más popular</div>
+        <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7l7-4 7 4v6l-7 4-7-4V7z" stroke="currentColor" stroke-width="1.5"/><path d="M10 3v14M3 7l7 4 7-4" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <div class="svc-name">Ecommerce</div>
+        <div class="svc-price">Desde 2.497€</div>
+        <p class="svc-desc">Tu tienda online optimizada para maximizar conversiones y ventas.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-check">✦</span>Tienda online completa</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Integración de pagos</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Gestión de productos</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Optimización conversión</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Panel de administración</li>
+        </ul>
+        <button class="btn-svc btn-red" onclick="openModal('Ecommerce')">Elegir servicio</button>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="5" y="2" width="10" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="15.5" r="1" fill="currentColor"/></svg></div>
+        <div class="svc-name">Mobile App</div>
+        <div class="svc-price">Desde 3.997€</div>
+        <p class="svc-desc">App nativa iOS y Android con infraestructura backend completa.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-check">✦</span>App iOS y Android</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Backend escalable</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Autenticación segura</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Base de datos</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Panel de administración</li>
+        </ul>
+        <button class="btn-svc btn-ghost" onclick="openModal('Mobile App')">Elegir servicio</button>
+      </div>
+      <div class="svc-card fade-up">
+        <div class="svc-badge">Premium</div>
+        <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10h7M10 6.5v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="svc-name">Custom SaaS</div>
+        <div class="svc-price">Desde 5.997€</div>
+        <p class="svc-desc">Plataforma SaaS personalizada para escalar tu negocio al siguiente nivel.</p>
+        <ul class="svc-feats">
+          <li class="svc-feat"><span class="svc-check">✦</span>Plataforma personalizada</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Dashboard avanzado</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Multi-usuario y roles</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Pasarela de pagos</li>
+          <li class="svc-feat"><span class="svc-check">✦</span>Automatizaciones + IA</li>
+        </ul>
+        <button class="btn-svc btn-ghost" onclick="openModal('Custom SaaS')">Elegir servicio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec-border">
+  <div class="container">
+    <div class="section-hdr fade-up">
+      <div class="sec-tag"><div class="sec-tag-dot"></div>proceso</div>
+      <h2 class="section-h2">Cómo trabajamos</h2>
+      <p class="section-sub">Un proceso claro y colaborativo para garantizar que tu producto supere las expectativas.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step fade-up"><div class="proc-wrap"><div class="proc-icon">◎</div><div class="proc-num">01</div></div><div class="proc-title">Descubrimiento</div><p class="proc-desc">Analizamos tu negocio, objetivos y audiencia para definir la estrategia digital perfecta.</p></div>
+      <div class="proc-step fade-up"><div class="proc-wrap"><div class="proc-icon">⟡</div><div class="proc-num">02</div></div><div class="proc-title">Estrategia</div><p class="proc-desc">Arquitectura, tecnología, roadmap y estimación detallada del proyecto.</p></div>
+      <div class="proc-step fade-up"><div class="proc-wrap"><div class="proc-icon">◈</div><div class="proc-num">03</div></div><div class="proc-title">Diseño</div><p class="proc-desc">Interfaces únicas, intuitivas y alineadas con tu marca que enamoran a los usuarios.</p></div>
+      <div class="proc-step fade-up"><div class="proc-wrap"><div class="proc-icon">⟁</div><div class="proc-num">04</div></div><div class="proc-title">Desarrollo</div><p class="proc-desc">Código limpio, escalable y optimizado con las mejores tecnologías del mercado.</p></div>
+      <div class="proc-step fade-up"><div class="proc-wrap"><div class="proc-icon">◉</div><div class="proc-num">05</div></div><div class="proc-title">Lanzamiento</div><p class="proc-desc">Desplegamos, testeamos y acompañamos en el go-live con soporte post-lanzamiento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="payments" class="sec-border">
+  <div class="container">
+    <div class="pay-grid">
+      <div class="pay-visual fade-up">
+        <div class="pay-step">
+          <div class="pay-num">1</div>
+          <div><div class="pay-lbl">50% al inicio</div><div class="pay-desc">Reservas tu proyecto y comenzamos descubrimiento y diseño.</div></div>
+        </div>
+        <div class="pay-conn"></div>
+        <div class="pay-step">
+          <div class="pay-num" style="font-size:18px">↓</div>
+          <div><div class="pay-lbl">Desarrollo y entrega</div><div class="pay-desc">Construcción con revisiones periódicas y total transparencia.</div></div>
+        </div>
+        <div class="pay-conn"></div>
+        <div class="pay-step">
+          <div class="pay-num">2</div>
+          <div><div class="pay-lbl">50% en la entrega</div><div class="pay-desc">Abonado antes de la publicación o entrega definitiva.</div></div>
+        </div>
+      </div>
+      <div class="pay-text fade-up">
+        <div class="sec-tag" style="margin-bottom:1.2rem"><div class="sec-tag-dot"></div>forma de pago</div>
+        <h3>Transparencia total en los pagos</h3>
+        <p>Trabajamos con un modelo de pago dividido en dos partes para garantizar la seguridad de ambas partes y un compromiso real desde el primer día.</p>
+        <div class="pay-hl">
+          <div class="pay-hl-icon">⬡</div>
+          <div class="pay-hl-text"><strong>Para iniciar cualquier proyecto se cobra el 50% por adelantado.</strong> El 50% restante se abona a la entrega final del proyecto, antes de la publicación o entrega definitiva.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAINTENANCE -->
+<section id="maintenance" class="sec-border">
+  <div class="container">
+    <div class="section-hdr fade-up">
+      <div class="sec-tag"><div class="sec-tag-dot"></div>mantenimiento</div>
+      <h2 class="section-h2">Planes mensuales</h2>
+      <p class="section-sub">Mantén tu producto en perfecto estado. Planes opcionales adaptados a cada necesidad.</p>
+    </div>
+    <div class="maint-grid">
+      <div class="maint-card fade-up">
+        <div class="maint-plan">Hosting &amp; Support</div>
+        <div class="maint-price">49<span style="font-size:16px;font-weight:500;color:var(--text2)">€</span></div>
+        <div class="maint-period">por mes</div>
+        <ul class="maint-feats">
+          <li class="maint-feat"><span class="maint-check">✦</span>Hosting básico</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Soporte técnico</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Monitorización</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Correcciones menores</li>
+        </ul>
+        <button class="btn-maint btn-ghost" onclick="openModal('Hosting & Support — 49€/mes')">Contratar plan</button>
+      </div>
+      <div class="maint-card featured fade-up">
+        <div class="maint-badge">Recomendado</div>
+        <div class="maint-plan">Growth Maintenance</div>
+        <div class="maint-price">149<span style="font-size:16px;font-weight:500;color:var(--text2)">€</span></div>
+        <div class="maint-period">por mes</div>
+        <ul class="maint-feats">
+          <li class="maint-feat"><span class="maint-check">✦</span>Todo lo del plan básico</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Cambios y mejoras mensuales</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Optimización básica</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Actualizaciones</li>
+        </ul>
+        <button class="btn-maint btn-red" onclick="openModal('Growth Maintenance — 149€/mes')">Contratar plan</button>
+      </div>
+      <div class="maint-card fade-up">
+        <div class="maint-plan">Full Management</div>
+        <div class="maint-price">399<span style="font-size:16px;font-weight:500;color:var(--text2)">€</span></div>
+        <div class="maint-period">por mes</div>
+        <ul class="maint-feats">
+          <li class="maint-feat"><span class="maint-check">✦</span>Gestión completa del proyecto</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Soporte prioritario</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Mejoras continuas</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Optimización avanzada</li>
+          <li class="maint-feat"><span class="maint-check">✦</span>Gestión técnica integral</li>
+        </ul>
+        <button class="btn-maint btn-ghost" onclick="openModal('Full Management — 399€/mes')">Contratar plan</button>
+      </div>
+    </div>
+    <p class="maint-note">Los planes de mantenimiento son opcionales y se adaptan según las necesidades del proyecto.</p>
+  </div>
+</section>
+
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="sec-border">
+  <div class="container">
+    <div class="port-hdr fade-up">
+      <div>
+        <div class="sec-tag"><div class="sec-tag-dot"></div>portfolio</div>
+        <h2 class="section-h2" style="text-align:left">Proyectos recientes</h2>
+      </div>
+      <p style="font-size:13.5px;color:var(--text2);max-width:220px;line-height:1.65">Una selección de los últimos proyectos entregados.</p>
+    </div>
+    <div class="port-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+
+      <!-- Opturna Web -->
+      <div class="port-card fade-up" style="border-color:rgba(232,67,45,.25);box-shadow:0 0 24px rgba(232,67,45,.06)">
+        <div class="port-thumb" style="height:210px;background:#08080c;padding:0;overflow:hidden;position:relative">
+          <div class="bg-grid" style="position:absolute;inset:0;opacity:.3"></div>
+          <div style="position:absolute;inset:0;display:flex;font-family:var(--font-m)">
+            <div style="width:52px;background:#050507;border-right:1px solid #1c1c26;display:flex;flex-direction:column;align-items:center;padding:.6rem 0;gap:.55rem;flex-shrink:0">
+              <div style="width:22px;height:22px;border-radius:5px;background:var(--accent);margin-bottom:.4rem;display:flex;align-items:center;justify-content:center">
+                <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 4V10L7 13L1 10V4L7 1Z" stroke="white" stroke-width="1.5" fill="none"/><path d="M7 4L10 5.5V8.5L7 10L4 8.5V5.5L7 4Z" fill="white"/></svg>
+              </div>
+              <div style="width:18px;height:2px;background:#1c1c26;border-radius:1px"></div>
+              <div style="width:16px;height:16px;border-radius:3px;background:#1c1c26"></div>
+              <div style="width:16px;height:16px;border-radius:3px;background:rgba(232,67,45,.15);border:1px solid rgba(232,67,45,.3)"></div>
+              <div style="width:16px;height:16px;border-radius:3px;background:#1c1c26"></div>
+              <div style="width:16px;height:16px;border-radius:3px;background:#1c1c26"></div>
+              <div style="width:16px;height:16px;border-radius:3px;background:#1c1c26"></div>
+            </div>
+            <div style="flex:1;padding:.7rem .8rem;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.6rem">
+                <div style="width:8px;height:8px;border-radius:50%;background:rgba(232,67,45,.5)"></div>
+                <div style="font-size:9px;color:var(--text2);letter-spacing:.02em">Descubrir · Mercados</div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin-bottom:.55rem">
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.35rem .4rem"><div style="font-size:7px;color:var(--text3)">BTC</div><div style="font-size:8.5px;color:var(--text);font-weight:600">$67,234</div><div style="font-size:7px;color:#22c55e">+2.4%</div></div>
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.35rem .4rem"><div style="font-size:7px;color:var(--text3)">ETH</div><div style="font-size:8.5px;color:var(--text);font-weight:600">$3,456</div><div style="font-size:7px;color:var(--error)">-1.2%</div></div>
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.35rem .4rem"><div style="font-size:7px;color:var(--text3)">TSLA</div><div style="font-size:8.5px;color:var(--text);font-weight:600">$245.20</div><div style="font-size:7px;color:var(--error)">-3.1%</div></div>
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.35rem .4rem"><div style="font-size:7px;color:var(--text3)">S&P</div><div style="font-size:8.5px;color:var(--text);font-weight:600">$5,234</div><div style="font-size:7px;color:#22c55e">+0.5%</div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:.28rem">
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.3rem .45rem"><div style="font-size:7.5px;color:var(--text);font-weight:500">La Fed mantiene tasas sin cambios en su última reunión</div><div style="font-size:6.5px;color:var(--text3);margin-top:2px">Reuters · hace 2h · <span style="color:rgba(232,67,45,.7)">Economía</span></div></div>
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.3rem .45rem"><div style="font-size:7.5px;color:var(--text);font-weight:500">Bitcoin alcanza nuevo máximo histórico impulsado por ETFs</div><div style="font-size:6.5px;color:var(--text3);margin-top:2px">CoinDesk · hace 4h · <span style="color:rgba(232,67,45,.7)">Crypto</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="port-soon" style="background:rgba(232,67,45,.15);border-color:rgba(232,67,45,.25);color:rgba(232,67,45,.8)">En desarrollo</div>
+        </div>
+        <div class="port-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+            <div class="port-cat">Plataforma Web · Ecosistema Digital</div>
+            <div style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px rgba(232,67,45,.6)"></div>
+          </div>
+          <div class="port-title">Opturna Web</div>
+          <p class="port-desc">Plataforma moderna centrada en finanzas, trading, productividad y comunidades digitales. Arquitectura escalable con experiencia premium inspirada en plataformas fintech de alto nivel.</p>
+        </div>
+      </div>
+
+      <!-- Opturna App -->
+      <div class="port-card fade-up" style="border-color:rgba(232,67,45,.25);box-shadow:0 0 24px rgba(232,67,45,.06)">
+        <!-- Mobile mockup thumb -->
+        <div class="port-thumb" style="height:210px;background:#050507;padding:0;overflow:hidden;position:relative">
+          <div class="bg-grid" style="position:absolute;inset:0;opacity:.25"></div>
+          <!-- phone frame centered -->
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+            <div style="width:115px;height:195px;background:#050507;border-radius:16px;border:1.5px solid #2a2a38;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.6);position:relative;flex-shrink:0">
+              <!-- status bar -->
+              <div style="background:#050507;padding:.25rem .5rem .1rem;display:flex;justify-content:space-between;align-items:center">
+                <div style="font-size:5.5px;color:var(--text);font-weight:600;font-family:var(--font-d)">15:30</div>
+                <div style="display:flex;gap:2px;align-items:center">
+                  <div style="width:5px;height:4px;background:var(--text2);border-radius:1px;opacity:.7"></div>
+                  <div style="font-size:4.5px;color:var(--text2)">5G</div>
+                </div>
+              </div>
+              <!-- title -->
+              <div style="padding:.2rem .5rem .3rem">
+                <div style="font-family:var(--font-d);font-weight:800;font-size:9px;color:var(--text)">Finance</div>
+                <div style="font-size:5px;color:var(--text2)">Your financial intelligence hub</div>
+              </div>
+              <!-- tabs -->
+              <div style="display:flex;gap:.2rem;padding:0 .4rem .3rem;overflow:hidden">
+                <div style="padding:.15rem .35rem;border-radius:99px;border:1px solid #252530;font-size:4.5px;color:var(--text3)">Gastos</div>
+                <div style="padding:.15rem .4rem;border-radius:99px;background:#22c55e;font-size:4.5px;color:#000;font-weight:700">Inversiones</div>
+                <div style="padding:.15rem .35rem;border-radius:99px;border:1px solid #252530;font-size:4.5px;color:var(--text3)">Ahorro</div>
+              </div>
+              <!-- main signal card -->
+              <div style="margin:.1rem .4rem .3rem;background:#0d150d;border:1px solid rgba(34,197,94,.25);border-radius:8px;padding:.4rem">
+                <div style="display:flex;justify-content:space-between;margin-bottom:.25rem">
+                  <div>
+                    <div style="font-size:4.5px;color:var(--text3);letter-spacing:.06em">ACTIVO</div>
+                    <div style="font-family:var(--font-d);font-weight:800;font-size:8px;color:var(--text)">AAPL</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-size:4.5px;color:var(--text3);letter-spacing:.06em">PRECIO</div>
+                    <div style="font-family:var(--font-d);font-weight:700;font-size:7.5px;color:var(--text)">$190.35</div>
+                  </div>
+                </div>
+                <!-- BUY button -->
+                <div style="background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);border-radius:5px;text-align:center;padding:.3rem 0;margin-bottom:.25rem">
+                  <div style="font-family:var(--font-d);font-weight:900;font-size:10px;color:#22c55e;letter-spacing:.12em">COMPRAR</div>
+                  <div style="font-size:4px;color:rgba(34,197,94,.6);letter-spacing:.08em">BUY · INTRADAY</div>
+                </div>
+                <!-- confidence bar -->
+                <div style="display:flex;justify-content:space-between;margin-bottom:.2rem">
+                  <div style="font-size:4px;color:var(--text3);letter-spacing:.06em">CONFIANZA</div>
+                  <div style="font-size:4px;color:#22c55e;font-weight:600">42%</div>
+                </div>
+                <div style="height:2px;background:#1c1c26;border-radius:1px"><div style="width:42%;height:100%;background:#22c55e;border-radius:1px"></div></div>
+              </div>
+              <!-- metrics grid -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:.2rem;padding:0 .4rem">
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.25rem .3rem">
+                  <div style="font-size:3.5px;color:var(--text3);letter-spacing:.05em;margin-bottom:.1rem">GANANCIA EST.</div>
+                  <div style="font-size:6px;color:#22c55e;font-weight:700;font-family:var(--font-d)">+89.30€</div>
+                </div>
+                <div style="background:#111118;border:1px solid #1c1c26;border-radius:4px;padding:.25rem .3rem">
+                  <div style="font-size:3.5px;color:var(--text3);letter-spacing:.05em;margin-bottom:.1rem">PÉRDIDA EST.</div>
+                  <div style="font-size:6px;color:var(--error);font-weight:700;font-family:var(--font-d)">-74.42€</div>
+                </div>
+              </div>
+              <!-- bottom nav -->
+              <div style="position:absolute;bottom:0;left:0;right:0;background:#050507;border-top:1px solid #1c1c26;display:flex;justify-content:space-around;padding:.25rem 0">
+                <div style="font-size:4px;color:var(--text3);text-align:center"><div style="width:10px;height:10px;background:#1c1c26;border-radius:2px;margin:0 auto .1rem"></div>Inicio</div>
+                <div style="font-size:4px;color:var(--text3);text-align:center"><div style="width:10px;height:10px;background:#1c1c26;border-radius:2px;margin:0 auto .1rem"></div>IA</div>
+                <div style="font-size:4px;color:#22c55e;text-align:center"><div style="width:10px;height:10px;background:rgba(34,197,94,.15);border-radius:2px;margin:0 auto .1rem;border:1px solid rgba(34,197,94,.3)"></div>Finanzas</div>
+                <div style="font-size:4px;color:var(--text3);text-align:center"><div style="width:10px;height:10px;background:#1c1c26;border-radius:2px;margin:0 auto .1rem"></div>Perfil</div>
+              </div>
+            </div>
+          </div>
+          <div class="port-soon" style="background:rgba(232,67,45,.15);border-color:rgba(232,67,45,.25);color:rgba(232,67,45,.8)">En desarrollo</div>
+        </div>
+        <div class="port-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+            <div class="port-cat">Aplicación Móvil · Fintech / Social</div>
+            <div style="width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px rgba(232,67,45,.6)"></div>
+          </div>
+          <div class="port-title">Opturna App</div>
+          <p class="port-desc">Aplicación móvil diseñada para centralizar señales de inversión, análisis financiero, productividad y herramientas impulsadas por IA dentro de un ecosistema moderno.</p>
+        </div>
+      </div>
+
+      <!-- Shiftly -->
+      <div class="port-card fade-up" style="border-color:rgba(232,67,45,.25);box-shadow:0 0 24px rgba(232,67,45,.06)">
+        <!-- Dashboard mockup inspired by the screenshot -->
+        <div class="port-thumb" style="height:210px;background:#0f1117;padding:0;overflow:hidden;position:relative">
+          <div class="bg-grid" style="position:absolute;inset:0;opacity:.2"></div>
+          <div style="position:absolute;inset:0;display:flex;font-family:var(--font-b)">
+            <!-- sidebar -->
+            <div style="width:58px;background:#0a0c12;border-right:1px solid #1c1c26;display:flex;flex-direction:column;padding:.55rem .4rem;gap:.3rem;flex-shrink:0">
+              <!-- logo + app name -->
+              <div style="display:flex;align-items:center;gap:.3rem;margin-bottom:.3rem">
+                <div style="width:14px;height:14px;border-radius:3px;background:var(--accent);flex-shrink:0"></div>
+                <div style="font-size:6px;color:var(--text);font-weight:700;letter-spacing:.01em">Shiftly</div>
+              </div>
+              <!-- nav items -->
+              <div style="background:rgba(99,102,241,.18);border:1px solid rgba(99,102,241,.3);border-radius:4px;padding:.22rem .35rem;display:flex;align-items:center;gap:.3rem">
+                <div style="width:5px;height:5px;background:#818cf8;border-radius:1px;flex-shrink:0"></div>
+                <div style="font-size:5px;color:#a5b4fc;font-weight:600">Dashboard</div>
+              </div>
+              <div style="padding:.22rem .35rem;display:flex;align-items:center;gap:.3rem">
+                <div style="width:5px;height:5px;background:#3d3d52;border-radius:1px;flex-shrink:0"></div>
+                <div style="font-size:5px;color:var(--text3)">Turnos</div>
+              </div>
+              <div style="padding:.22rem .35rem;display:flex;align-items:center;gap:.3rem">
+                <div style="width:5px;height:5px;background:#3d3d52;border-radius:1px;flex-shrink:0"></div>
+                <div style="font-size:5px;color:var(--text3)">Solicitudes</div>
+              </div>
+              <div style="padding:.22rem .35rem;display:flex;align-items:center;gap:.3rem">
+                <div style="width:5px;height:5px;background:#3d3d52;border-radius:1px;flex-shrink:0"></div>
+                <div style="font-size:5px;color:var(--text3)">Chat</div>
+              </div>
+              <div style="padding:.22rem .35rem;display:flex;align-items:center;gap:.3rem">
+                <div style="width:5px;height:5px;background:#3d3d52;border-radius:1px;flex-shrink:0"></div>
+                <div style="font-size:5px;color:var(--text3)">Notif.</div>
+              </div>
+              <!-- user at bottom -->
+              <div style="margin-top:auto;padding:.3rem .35rem;background:#13151e;border-radius:4px;border:1px solid #1c1c26">
+                <div style="font-size:5px;color:var(--text);font-weight:600">Kartick</div>
+                <div style="font-size:4px;color:var(--text3)">Employee · #7538</div>
+              </div>
+              <div style="background:rgba(232,67,45,.15);border:1px solid rgba(232,67,45,.25);border-radius:4px;padding:.22rem .35rem;text-align:center">
+                <div style="font-size:4.5px;color:var(--accent);font-weight:600">Cerrar sesión</div>
+              </div>
+            </div>
+            <!-- main content -->
+            <div style="flex:1;padding:.6rem .65rem;overflow:hidden">
+              <!-- greeting -->
+              <div style="margin-bottom:.55rem">
+                <div style="font-size:8.5px;color:var(--text);font-weight:700;font-family:var(--font-d)">Buenos días, Kartick 👋</div>
+                <div style="font-size:5px;color:var(--text3);margin-top:1px">lunes, 11 de mayo de 2026</div>
+              </div>
+              <!-- 3 stat cards -->
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.28rem;margin-bottom:.45rem">
+                <div style="background:#13151e;border:1px solid #1c1c26;border-radius:5px;padding:.35rem .4rem">
+                  <div style="font-size:4px;color:var(--text3);letter-spacing:.05em;margin-bottom:.2rem">TURNO HOY</div>
+                  <div style="font-size:7.5px;color:var(--text);font-weight:700;font-family:var(--font-d)">Libre</div>
+                </div>
+                <div style="background:#13151e;border:1px solid #1c1c26;border-radius:5px;padding:.35rem .4rem">
+                  <div style="font-size:4px;color:var(--text3);letter-spacing:.05em;margin-bottom:.2rem">HORAS SEMANA</div>
+                  <div style="font-size:7.5px;color:var(--text);font-weight:700;font-family:var(--font-d)">0.00h</div>
+                </div>
+                <div style="background:#13151e;border:1px solid #1c1c26;border-radius:5px;padding:.35rem .4rem">
+                  <div style="font-size:4px;color:var(--text3);letter-spacing:.05em;margin-bottom:.2rem">SOLICITUDES</div>
+                  <div style="font-size:7.5px;color:var(--text);font-weight:700;font-family:var(--font-d)">0</div>
+                </div>
+              </div>
+              <!-- week schedule -->
+              <div style="background:#13151e;border:1px solid #1c1c26;border-radius:5px;padding:.4rem .45rem">
+                <div style="font-size:5.5px;color:var(--text);font-weight:600;margin-bottom:.3rem">Mi semana</div>
+                <div style="display:flex;flex-direction:column;gap:.18rem">
+                  <div style="display:flex;justify-content:space-between"><div style="font-size:4.5px;color:var(--text);font-weight:500">Lunes</div><div style="font-size:4.5px;color:var(--text3)">Sin turno</div></div>
+                  <div style="display:flex;justify-content:space-between"><div style="font-size:4.5px;color:var(--text);font-weight:500">Martes</div><div style="font-size:4.5px;color:var(--text3)">Sin turno</div></div>
+                  <div style="display:flex;justify-content:space-between"><div style="font-size:4.5px;color:var(--text);font-weight:500">Miércoles</div><div style="font-size:4.5px;color:var(--text3)">Sin turno</div></div>
+                  <div style="display:flex;justify-content:space-between"><div style="font-size:4.5px;color:var(--text);font-weight:500">Jueves</div><div style="font-size:4.5px;color:var(--text3)">Sin turno</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="port-soon" style="background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#22c55e">✓ Entregado</div>
+        </div>
+        <div class="port-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+            <div class="port-cat">SaaS · Gestión Horaria para Empresas</div>
+            <div style="width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.5)"></div>
+          </div>
+          <div class="port-title">Shiftly</div>
+          <p class="port-desc">Plataforma web para optimizar la gestión de horarios, comunicación interna y solicitudes de empleados. Centraliza la organización operativa con una interfaz moderna, intuitiva y escalable.</p>
+        </div>
+      </div>
+
+      <!-- City Café -->
+      <div class="port-card fade-up" style="border-color:rgba(232,67,45,.25);box-shadow:0 0 24px rgba(232,67,45,.06)">
+        <!-- Restaurant web mockup -->
+        <div class="port-thumb" style="height:210px;background:#0d0b14;padding:0;overflow:hidden;position:relative">
+          <div class="bg-grid" style="position:absolute;inset:0;opacity:.2"></div>
+          <div style="position:absolute;inset:0;font-family:var(--font-b);overflow:hidden">
+            <!-- navbar -->
+            <div style="background:#0a0812;border-bottom:1px solid #1c1c26;padding:.4rem .8rem;display:flex;align-items:center;justify-content:space-between">
+              <div>
+                <div style="font-family:var(--font-d);font-weight:800;font-size:8px;color:#fff;letter-spacing:-.01em">City Café</div>
+                <div style="font-size:4px;color:#6b7280;letter-spacing:.08em;text-transform:uppercase">Restaurante</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.6rem">
+                <div style="font-size:5px;color:#9ca3af">INICIO</div>
+                <div style="font-size:5px;color:#a78bfa;font-weight:600">MENÚ</div>
+                <div style="font-size:5px;color:#9ca3af">PEDIDO</div>
+                <div style="background:var(--accent);border-radius:4px;padding:.2rem .5rem">
+                  <div style="font-size:5px;color:#fff;font-weight:700">PEDIR AHORA</div>
+                </div>
+              </div>
+            </div>
+            <!-- section title -->
+            <div style="text-align:center;padding:.45rem .5rem .35rem">
+              <div style="font-size:5px;color:#a78bfa;letter-spacing:.12em;margin-bottom:.25rem">✦ NUESTRA CARTA</div>
+              <div style="font-family:var(--font-d);font-weight:800;font-size:11px;color:#fff;letter-spacing:-.02em">Menú Completo</div>
+              <div style="width:22px;height:1.5px;background:var(--accent);margin:.25rem auto 0;border-radius:1px"></div>
+            </div>
+            <!-- category tabs -->
+            <div style="display:flex;gap:.2rem;padding:0 .6rem .3rem;overflow:hidden">
+              <div style="background:#7c3aed;border-radius:4px;padding:.18rem .4rem;flex-shrink:0">
+                <div style="font-size:4.5px;color:#fff;font-weight:700">DESAYUNOS</div>
+              </div>
+              <div style="border:1px solid #2d2d3e;border-radius:4px;padding:.18rem .4rem;flex-shrink:0">
+                <div style="font-size:4.5px;color:#6b7280">TAPAS</div>
+              </div>
+              <div style="border:1px solid #2d2d3e;border-radius:4px;padding:.18rem .4rem;flex-shrink:0">
+                <div style="font-size:4.5px;color:#6b7280">BOCADILLOS</div>
+              </div>
+              <div style="border:1px solid #2d2d3e;border-radius:4px;padding:.18rem .4rem;flex-shrink:0">
+                <div style="font-size:4.5px;color:#6b7280">HAMBURGUESAS</div>
+              </div>
+              <div style="border:1px solid #2d2d3e;border-radius:4px;padding:.18rem .4rem;flex-shrink:0">
+                <div style="font-size:4.5px;color:#6b7280">PIZZAS</div>
+              </div>
+            </div>
+            <!-- menu grid -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.22rem;padding:0 .6rem">
+              <div style="background:#13111e;border:1px solid #2d2d3e;border-radius:5px;padding:.3rem .35rem">
+                <div style="font-size:5.5px;color:#fff;font-weight:600;margin-bottom:.15rem;line-height:1.3">Café + Zumo + Tostadas</div>
+                <div style="font-size:5px;color:#a16207;font-weight:700">5,50 €</div>
+                <div style="margin-top:.25rem;border:1px solid #3d2d5e;border-radius:3px;padding:.15rem;text-align:center">
+                  <div style="font-size:3.5px;color:#a78bfa">+ AÑADIR</div>
+                </div>
+              </div>
+              <div style="background:#13111e;border:1px solid #2d2d3e;border-radius:5px;padding:.3rem .35rem">
+                <div style="font-size:5.5px;color:#fff;font-weight:600;margin-bottom:.15rem;line-height:1.3">Desayuno Alemán</div>
+                <div style="font-size:5px;color:#a16207;font-weight:700">9,50 €</div>
+                <div style="margin-top:.25rem;border:1px solid #3d2d5e;border-radius:3px;padding:.15rem;text-align:center">
+                  <div style="font-size:3.5px;color:#a78bfa">+ AÑADIR</div>
+                </div>
+              </div>
+              <div style="background:#13111e;border:1px solid #7c3aed;border-radius:5px;padding:.3rem .35rem">
+                <div style="font-size:4px;color:#a78bfa;margin-bottom:.1rem">1</div>
+                <div style="font-size:5.5px;color:#fff;font-weight:600;margin-bottom:.15rem;line-height:1.3">Bacon + Huevos + Tostadas</div>
+                <div style="font-size:5px;color:#a16207;font-weight:700">7,50 €</div>
+                <div style="margin-top:.25rem;border:1px solid #7c3aed;border-radius:3px;padding:.15rem;text-align:center">
+                  <div style="font-size:3.5px;color:#a78bfa">+ AÑADIR</div>
+                </div>
+              </div>
+              <div style="background:#13111e;border:1px solid #2d2d3e;border-radius:5px;padding:.3rem .35rem">
+                <div style="font-size:5.5px;color:#fff;font-weight:600;margin-bottom:.15rem;line-height:1.3">Desayuno Inglés</div>
+                <div style="font-size:5px;color:#a16207;font-weight:700">11,00 €</div>
+                <div style="margin-top:.25rem;border:1px solid #3d2d5e;border-radius:3px;padding:.15rem;text-align:center">
+                  <div style="font-size:3.5px;color:#a78bfa">+ AÑADIR</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="port-soon" style="background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#22c55e">✓ Entregado</div>
+        </div>
+        <div class="port-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+            <div class="port-cat">Web Interactiva · Restaurante &amp; Pedidos Online</div>
+            <div style="width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.5)"></div>
+          </div>
+          <div class="port-title">City Café</div>
+          <p class="port-desc">Plataforma web para restaurantes y cafeterías que permite mostrar el menú digital de forma moderna e interactiva, facilitando pedidos online y mejorando la experiencia del cliente.</p>
+        </div>
+      </div>
+
+      <!-- Opturna AlgoTrade -->
+      <div class="port-card fade-up" style="border-color:rgba(232,67,45,.25);box-shadow:0 0 24px rgba(232,67,45,.06)">
+        <div class="port-thumb" style="height:210px;background:#0a0a08;padding:0;overflow:hidden;position:relative">
+          <div class="bg-grid" style="position:absolute;inset:0;opacity:.2"></div>
+          <div style="position:absolute;inset:0;font-family:var(--font-b);overflow:hidden">
+            <!-- ticker bar -->
+            <div style="background:#050505;border-bottom:1px solid #1e1e16;padding:.25rem .7rem;display:flex;gap:.9rem;overflow:hidden;white-space:nowrap">
+              <div style="font-size:5px;color:#6b6b5a">ETH/USD <span style="color:#22c55e">▲ +0.48%</span></div>
+              <div style="font-size:5px;color:#6b6b5a">SOL/USD <span style="color:#22c55e">▲ +1.80%</span></div>
+              <div style="font-size:5px;color:#6b6b5a">EUR/USD <span style="color:var(--error)">▼ 0.12%</span></div>
+              <div style="font-size:5px;color:#6b6b5a">GOLD <span style="color:#22c55e">▲ +0.72%</span></div>
+              <div style="font-size:5px;color:#6b6b5a">S&P 500 <span style="color:#22c55e">▲ +0.43%</span></div>
+            </div>
+            <!-- navbar -->
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:.4rem .7rem;border-bottom:1px solid #1a1a14">
+              <div style="font-family:var(--font-d);font-size:8px;color:#e8e0c8;letter-spacing:.08em;font-weight:600">OPTURNA <span style="font-style:italic;color:#c9a84c">ALGOTRADE</span></div>
+              <div style="display:flex;gap:.5rem;align-items:center">
+                <div style="font-size:4.5px;color:#6b6b5a;letter-spacing:.06em">METODOLOGÍA</div>
+                <div style="font-size:4.5px;color:#6b6b5a;letter-spacing:.06em">PLANES</div>
+                <div style="border:1px solid #c9a84c;border-radius:3px;padding:.18rem .45rem">
+                  <div style="font-size:4.5px;color:#c9a84c;font-weight:700;letter-spacing:.04em">CONTRATAR</div>
+                </div>
+              </div>
+            </div>
+            <!-- hero content -->
+            <div style="display:flex;padding:.5rem .7rem;gap:.5rem;align-items:flex-start">
+              <!-- left text -->
+              <div style="flex:1">
+                <div style="font-size:4.5px;color:#6b6b5a;letter-spacing:.1em;margin-bottom:.35rem">— SEÑALES ALGORÍTMICAS EN TIEMPO REAL</div>
+                <div style="font-family:var(--font-d);font-size:14px;color:#e8e0c8;line-height:1.1;font-weight:400;margin-bottom:.2rem">El mercado<br>habla.</div>
+                <div style="font-family:var(--font-d);font-size:14px;color:#e8e0c8;line-height:1.1;font-weight:400;margin-bottom:.2rem">Tú decides.</div>
+                <div style="font-family:var(--font-d);font-size:11px;color:#c9a84c;font-style:italic;line-height:1.2;font-weight:400">El algoritmo<br>señala.</div>
+              </div>
+              <!-- right chart card -->
+              <div style="width:90px;flex-shrink:0;background:#111110;border:1px solid #2a2a20;border-radius:6px;padding:.4rem .45rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem">
+                  <div style="font-size:5px;color:#6b6b5a;letter-spacing:.04em">BTC / USD · LIVE</div>
+                  <div style="display:flex;align-items:center;gap:.2rem"><div style="width:4px;height:4px;border-radius:50%;background:#22c55e"></div><div style="font-size:4px;color:#22c55e">EN VIVO</div></div>
+                </div>
+                <div style="font-family:var(--font-d);font-size:12px;color:#e8e0c8;font-weight:600;margin-bottom:.1rem">81.153</div>
+                <div style="font-size:4.5px;color:#22c55e;margin-bottom:.35rem">▲ +0.43% 24h</div>
+                <!-- mini candlestick chart -->
+                <div style="height:38px;position:relative;margin-bottom:.35rem;display:flex;align-items:flex-end;gap:1.5px;padding:0 2px">
+                  <div style="width:4px;background:var(--error);height:60%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:var(--error);height:45%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:#22c55e;height:55%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:#22c55e;height:70%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:#22c55e;height:65%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:var(--error);height:80%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:var(--error);height:75%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:#22c55e;height:85%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:#22c55e;height:90%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:var(--error);height:70%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:var(--error);height:55%;border-radius:1px;opacity:.8"></div>
+                  <div style="width:4px;background:#22c55e;height:65%;border-radius:1px;opacity:.8"></div>
+                  <!-- signal dots -->
+                  <div style="position:absolute;bottom:30%;left:2px;font-size:5px;color:#22c55e">▲</div>
+                  <div style="position:absolute;top:5%;right:10px;font-size:4.5px;color:var(--error)">SELL</div>
+                </div>
+                <!-- action buttons -->
+                <div style="display:flex;gap:.2rem">
+                  <div style="flex:1;border:1px solid #22c55e;border-radius:2px;padding:.18rem .2rem;text-align:center"><div style="font-size:3.5px;color:#22c55e;font-weight:700">▲ COMPRA</div></div>
+                  <div style="flex:1;border:1px solid var(--error);border-radius:2px;padding:.18rem .2rem;text-align:center"><div style="font-size:3.5px;color:var(--error);font-weight:700">▼ VENTA</div></div>
+                  <div style="flex:1;border:1px solid #6b6b5a;border-radius:2px;padding:.18rem .2rem;text-align:center"><div style="font-size:3.5px;color:#6b6b5a;font-weight:700">◉ SALIDA</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="port-soon" style="background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:#22c55e">✓ Entregado</div>
+        </div>
+        <div class="port-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem">
+            <div class="port-cat">Plataforma Web · Algoritmos y Señales de Trading</div>
+            <div style="width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.5)"></div>
+          </div>
+          <div class="port-title">Opturna AlgoTrade</div>
+          <p class="port-desc">Plataforma premium de señales algorítmicas en tiempo real para trading. Indicadores de alta precisión que analizan cotizaciones al instante con señales claras de entrada, salida y stop en cualquier activo.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec-border">
+  <div class="container">
+    <div class="section-hdr fade-up">
+      <div class="sec-tag"><div class="sec-tag-dot"></div>faq</div>
+      <h2 class="section-h2">Preguntas frecuentes</h2>
+      <p class="section-sub">Todo lo que necesitas saber antes de empezar.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">¿Cuánto tiempo tarda un proyecto?</span><span class="faq-icon">+</span></button><div class="faq-ans"><p class="faq-a">Depende del alcance. Una landing puede estar lista en 1–2 semanas, una web corporativa en 3–5 semanas, y un SaaS personalizado puede llevar 2–4 meses. Siempre damos un timeline claro antes de empezar.</p></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">¿Cómo funciona el proceso de pago?</span><span class="faq-icon">+</span></button><div class="faq-ans"><p class="faq-a">El pago se divide en dos partes: 50% al inicio del proyecto y 50% en la entrega final, antes de la publicación o entrega definitiva. Para proyectos más grandes podemos acordar hitos intermedios.</p></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">¿Qué incluye el precio?</span><span class="faq-icon">+</span></button><div class="faq-ans"><p class="faq-a">Diseño, desarrollo, pruebas y entrega. El hosting, dominio y mantenimiento posterior son opcionales y se contratan aparte según necesidades.</p></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">¿Trabajáis con clientes internacionales?</span><span class="faq-icon">+</span></button><div class="faq-ans"><p class="faq-a">Sí, trabajamos con clientes de toda Europa y Latinoamérica. La comunicación puede ser en español o inglés.</p></div></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">¿Son obligatorios los planes de mantenimiento?</span><span class="faq-icon">+</span></button><div class="faq-ans"><p class="faq-a">No, son completamente opcionales. Puedes contratar actualizaciones puntuales o elegir uno de nuestros planes mensuales para tener siempre el proyecto en perfecto estado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec-border">
+  <div class="contact-glow"></div>
+  <div class="container">
+    <div class="section-hdr fade-up" style="position:relative;z-index:1">
+      <div class="sec-tag"><div class="sec-tag-dot"></div>contacto</div>
+      <h2 class="contact-h2">Cuéntame qué quieres <span class="grad-accent">construir</span></h2>
+      <p class="section-sub" style="margin-top:.8rem">Rellena el formulario y te respondemos en menos de 24 horas sin ningún compromiso.</p>
+    </div>
+    <div class="form-card fade-up">
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre *</label>
+            <input class="form-ctrl" id="c-nombre" type="text" placeholder="Tu nombre completo" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input class="form-ctrl" id="c-email" type="email" placeholder="tu@email.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Servicio</label>
+            <select class="form-ctrl" id="c-servicio">
+              <option value="">Selecciona (opcional)</option>
+              <option>Web Launch</option>
+              <option>Business Web</option>
+              <option>Ecommerce</option>
+              <option>Mobile App</option>
+              <option>Custom SaaS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Presupuesto estimado *</label>
+            <select class="form-ctrl" id="c-presupuesto">
+              <option value="">Seleccionar...</option>
+              <option>1.000€ – 3.000€</option>
+              <option>3.000€ – 6.000€</option>
+              <option>6.000€+</option>
+              <option>No lo tengo claro todavía</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tu proyecto *</label>
+          <textarea class="form-ctrl" id="c-message" rows="4" placeholder="Cuéntame qué quieres construir, tus objetivos y cualquier detalle importante..."></textarea>
+        </div>
+        <button class="btn-submit" id="contact-submit-btn" onclick="submitContact(this)">Enviar solicitud</button>
+        <p class="form-note">Sin compromisos · Respuesta en &lt;24h · 100% confidencial</p>
+      </div>
+      <!-- Success message shown via URL param -->
+      <div id="contact-success" style="display:none;text-align:center;padding:2.5rem 0">
+        <div class="success-icon">✓</div>
+        <h3 style="font-family:var(--font-d);font-weight:700;font-size:19px;color:var(--text);margin-bottom:.5rem;letter-spacing:-.02em">¡Mensaje enviado!</h3>
+        <p style="font-size:13.5px;color:var(--text2)">Te contactaremos en menos de 24 horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:.9rem">
+          <div class="logo-mark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 4V10L7 13L1 10V4L7 1Z" stroke="white" stroke-width="1.5" fill="none"/><path d="M7 4L10 5.5V8.5L7 10L4 8.5V5.5L7 4Z" fill="white"/></svg></div>
+          <span class="logo-text">Opturna<em> Studio</em></span>
+        </div>
+        <p class="foot-desc">Construimos productos digitales que impulsan negocios. Webs, apps y plataformas para marcas ambiciosas.</p>
+      </div>
+      <div>
+        <div class="foot-col-title">Servicios</div>
+        <div class="foot-links">
+          <span class="foot-link">Web Launch — desde 697€</span>
+          <span class="foot-link">Business Web — desde 1.497€</span>
+          <span class="foot-link">Ecommerce — desde 2.497€</span>
+          <span class="foot-link">Mobile App — desde 3.997€</span>
+          <span class="foot-link">Custom SaaS — desde 5.997€</span>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Contacto</div>
+        <div class="foot-links">
+          <a href="mailto:karticklalwani@hotmail.com" class="foot-link">karticklalwani@hotmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2025 Opturna Studio. Todos los derechos reservados.</span>
+      <div class="foot-live"><div class="dot" style="background:var(--success)"></div>Disponible para nuevos proyectos</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeBgClick(event)">
+  <div class="modal-box" id="modal-box">
+    <div id="modal-fc">
+      <div class="modal-hdr">
+        <div><div class="modal-title">Solicitar proyecto</div><div class="modal-sub">Respuesta garantizada en menos de 24h</div></div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="m-group">
+            <label class="form-label">Nombre *</label>
+            <input class="form-ctrl" id="mn" type="text" placeholder="Tu nombre completo" />
+            <div id="mn-e" style="color:var(--error);font-size:11px;margin-top:3px;display:none"></div>
+          </div>
+          <div class="m-group">
+            <label class="form-label">Email *</label>
+            <input class="form-ctrl" id="me" type="email" placeholder="tu@email.com" />
+            <div id="me-e" style="color:var(--error);font-size:11px;margin-top:3px;display:none"></div>
+          </div>
+          <div class="m-group">
+            <label class="form-label">Tipo de servicio *</label>
+            <select class="form-ctrl" id="ms">
+              <option value="">Selecciona un servicio</option>
+              <option value="Web Launch">Web Launch</option>
+              <option value="Business Web">Business Web</option>
+              <option value="Ecommerce">Ecommerce</option>
+              <option value="Mobile App">Mobile App</option>
+              <option value="Custom SaaS">Custom SaaS</option>
+              <option value="Hosting &amp; Support — 49€/mes">Hosting &amp; Support — 49€/mes</option>
+              <option value="Growth Maintenance — 149€/mes">Growth Maintenance — 149€/mes</option>
+              <option value="Full Management — 399€/mes">Full Management — 399€/mes</option>
+            </select>
+            <div id="ms-e" style="color:var(--error);font-size:11px;margin-top:3px;display:none"></div>
+          </div>
+          <div class="m-group">
+            <label class="form-label">Presupuesto estimado *</label>
+            <select class="form-ctrl" id="mb">
+              <option value="">Selecciona tu presupuesto</option>
+              <option value="1.000€ – 3.000€">1.000€ – 3.000€</option>
+              <option value="3.000€ – 6.000€">3.000€ – 6.000€</option>
+              <option value="6.000€+">6.000€+</option>
+              <option value="No lo tengo claro todavía">No lo tengo claro todavía</option>
+            </select>
+            <div id="mb-e" style="color:var(--error);font-size:11px;margin-top:3px;display:none"></div>
+          </div>
+          <div class="m-group">
+            <label class="form-label">Cuéntanos tu proyecto *</label>
+            <textarea class="form-ctrl" id="mm" rows="3" placeholder="Describe qué quieres construir..."></textarea>
+            <div id="mm-e" style="color:var(--error);font-size:11px;margin-top:3px;display:none"></div>
+          </div>
+          <button class="btn-submit" id="modal-submit-btn" onclick="submitModal(this)">Enviar solicitud</button>
+          <p class="form-note" style="margin-top:.7rem">Respuesta garantizada en menos de 24 horas</p>
+      </div>
+    </div>
+    <div id="modal-ok" style="display:none" class="success-state">
+      <div class="success-icon">✓</div>
+      <h3 style="font-family:var(--font-d);font-weight:700;font-size:19px;color:var(--text);margin-bottom:.5rem;letter-spacing:-.02em">¡Solicitud enviada!</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1.5rem">Te contactaremos en menos de 24 horas para discutir tu proyecto.</p>
+      <button onclick="closeModal()" style="padding:.65rem 1.4rem;background:var(--accent);color:#fff;border:none;border-radius:9px;cursor:pointer;font-family:var(--font-b);font-size:13px;font-weight:500">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Navbar
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>20));
+
+// Scroll
+function goTo(t){const el=document.querySelector(t);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+pageYOffset-64,behavior:'smooth'});}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+// Fade observer
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*65);obs.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// FAQ
+function toggleFaq(btn){const item=btn.closest('.faq-item');const was=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!was)item.classList.add('open');}
+
+// Modal open/close
+function openModal(svc){
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('modal-fc').style.display='';
+  document.getElementById('modal-ok').style.display='none';
+  // Reset fields manually
+  ['mn','me','mm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['ms','mb'].forEach(id=>{const el=document.getElementById(id);if(el)el.selectedIndex=0;});
+  // Preselect service
+  if(svc){const sel=document.getElementById('ms');for(const o of sel.options){if(o.value===svc){sel.value=svc;break;}}}
+  // Clear errors
+  ['mn-e','me-e','ms-e','mb-e','mm-e'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+}
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('open');
+  document.body.style.overflow='';
+  // Restore submit button state in case it was disabled
+  const btn=document.getElementById('modal-submit-btn');
+  if(btn){btn.disabled=false;btn.textContent='Enviar solicitud';}
+}
+function closeBgClick(e){if(e.target===document.getElementById('modal-bg'))closeModal();}
+
+// Modal submit via EmailJS
+async function submitModal(btn){
+  const n =document.getElementById('mn').value.trim();
+  const em=document.getElementById('me').value.trim();
+  const s =document.getElementById('ms').value;
+  const b =document.getElementById('mb').value;
+  const m =document.getElementById('mm').value.trim();
+  const emailRx=/[^@]+@[^@]+\.[^@]+/;
+  const setE=(id,msg)=>{const el=document.getElementById(id);el.textContent=msg;el.style.display=msg?'block':'none';};
+  setE('mn-e',n?'':'El nombre es obligatorio');
+  setE('me-e',em&&emailRx.test(em)?'':'Email válido requerido');
+  setE('ms-e',s?'':'Selecciona un servicio');
+  setE('mb-e',b?'':'Selecciona un presupuesto');
+  setE('mm-e',m?'':'Cuéntanos algo sobre tu proyecto');
+  if(!n||!em||!emailRx.test(em)||!s||!b||!m) return;
+  btn.disabled=true; btn.innerHTML=spin()+' Enviando...';
+
+  const templateParams = {
+    form_type:   'Modal solicitar proyecto',
+    from_name:   n,
+    from_email:  em,
+    servicio:    s,
+    presupuesto: b,
+    message:     m
+  };
+
+  try {
+    await emailjs.send('service_anf04oh', 'template_y8opek7', templateParams);
+    document.getElementById('modal-fc').style.display='none';
+    document.getElementById('modal-ok').style.display='block';
+  } catch(err){
+    btn.disabled=false;
+    btn.innerHTML='⚠ Error al enviar — inténtalo de nuevo';
+    setTimeout(()=>{btn.textContent='Enviar solicitud';},3000);
+  }
+}
+
+// Contact form submit via EmailJS
+async function submitContact(btn){
+  const nombre   = document.getElementById('c-nombre').value.trim();
+  const email    = document.getElementById('c-email').value.trim();
+  const servicio = document.getElementById('c-servicio').value;
+  const presup   = document.getElementById('c-presupuesto').value;
+  const message  = document.getElementById('c-message').value.trim();
+  const emailRx  = /[^@]+@[^@]+\.[^@]+/;
+
+  // Validate
+  let valid = true;
+  [['c-nombre',nombre],['c-email',email],['c-presupuesto',presup],['c-message',message]].forEach(([id,val])=>{
+    const el=document.getElementById(id);
+    if(!val||(id==='c-email'&&!emailRx.test(val))){el.style.borderColor='var(--error)';valid=false;}
+    else{el.style.borderColor='';}
+  });
+  if(!valid) return;
+
+  btn.disabled=true; btn.innerHTML=spin()+' Enviando...';
+
+  const templateParams = {
+    form_type:   'Formulario principal',
+    from_name:   nombre,
+    from_email:  email,
+    servicio:    servicio||'No especificado',
+    presupuesto: presup,
+    message:     message
+  };
+
+  try {
+    await emailjs.send('service_anf04oh', 'template_y8opek7', templateParams);
+    document.getElementById('contact-form').style.display='none';
+    document.getElementById('contact-success').style.display='block';
+  } catch(err){
+    btn.disabled=false;
+    btn.innerHTML='⚠ Error al enviar — inténtalo de nuevo';
+    setTimeout(()=>{ btn.textContent='Enviar solicitud'; },3000);
+  }
+}
+
+// Check URL for sent param (legacy)
+(function(){
+  if(window.location.search.includes('sent=1')){
+    const cf=document.getElementById('contact-form');
+    const cs=document.getElementById('contact-success');
+    if(cf&&cs){cf.style.display='none';cs.style.display='block';}
+    history.replaceState(null,'',window.location.pathname);
+    setTimeout(()=>goTo('#contact'),300);
+  }
+})();
+
+function spin(){return'<svg width="15" height="15" viewBox="0 0 15 15" fill="none" style="animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;margin-right:4px"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="2" stroke-opacity=".25"/><path d="M13 7.5A5.5 5.5 0 0 1 7.5 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';}
+
+// Particles
+(function(){
+  const c=document.getElementById('particle-canvas');
+  if(!c)return;
+  const x=c.getContext('2d');
+  let W,H;
+  const mouse={x:-9999,y:-9999};
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  resize();
+  window.addEventListener('resize',resize);
+  const hero=document.getElementById('hero');
+  hero.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  hero.addEventListener('mouseleave',()=>{mouse.x=-9999;mouse.y=-9999;});
+  const N=65,A='232,67,45',B='160,160,200';
+  const pts=Array.from({length:N},()=>({x:Math.random()*1400,y:Math.random()*900,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.4+.5,red:Math.random()<.18}));
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const p=pts[i],q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);if(d<130){const a=(1-d/130)*.16;x.beginPath();x.strokeStyle=`rgba(${p.red||q.red?A:B},${a})`;x.lineWidth=.55;x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}}
+    pts.forEach(p=>{const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<170){const a=(1-d/170)*.42;x.beginPath();x.strokeStyle=`rgba(${A},${a})`;x.lineWidth=.75;x.moveTo(p.x,p.y);x.lineTo(mouse.x,mouse.y);x.stroke();}});
+    pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle=p.red?`rgba(${A},.75)`:`rgba(${B},.32)`;x.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;});
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
